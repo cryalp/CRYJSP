@@ -1,0 +1,136 @@
+{
+    "name":  "cryjsp",
+    "displayName":  "CRYJSP",
+    "description":  "CRYJSP - Merged JSP syntax highlighting and HTML/JSP completions.",
+    "version":  "1.0.0",
+    "publisher":  "cryalp",
+    "author":  {
+                   "name":  "zedeste",
+                   "email":  "zedeste@gmail.com"
+               },
+    "keywords":  [
+                     "jsp"
+                 ],
+    "engines":  {
+                    "vscode":  "^1.102.0"
+                },
+    "categories":  [
+                       "Programming Languages"
+                   ],
+    "activationEvents":  [
+                             "onLanguage:jsp"
+                         ],
+    "main":  "./dist/extension.js",
+    "contributes":  {
+                        "languages":  [
+                                          {
+                                              "id":  "jsp",
+                                              "aliases":  [
+                                                              "JavaServer Pages",
+                                                              "jsp"
+                                                          ],
+                                              "extensions":  [
+                                                                 ".jsp",
+                                                                 ".jspx",
+                                                                 ".jspf"
+                                                             ],
+                                              "configuration":  "./language-configuration.json"
+                                          }
+                                      ],
+                        "grammars":  [
+                                         {
+                                             "language":  "jsp",
+                                             "scopeName":  "text.html.jsp",
+                                             "path":  "./syntaxes/jsp.tmLanguage.json",
+                                             "embeddedLanguages":  {
+                                                                       "meta.embedded.block.java":  "java"
+                                                                   }
+                                         }
+                                     ],
+                        "snippets":  [
+                                         {
+                                             "language":  "jsp",
+                                             "path":  "./snippets/jsp.json"
+                                         }
+                                     ],
+                        "commands":  [
+                                         {
+                                             "command":  "jsp-support.goToJavaDefinition",
+                                             "title":  "Go to Java Definition"
+                                         }
+                                     ],
+                        "menus":  {
+                                      "editor/context":  [
+                                                             {
+                                                                 "when":  "resourceLangId == jsp \u0026\u0026 editorTextFocus",
+                                                                 "command":  "jsp-support.goToJavaDefinition",
+                                                                 "group":  "navigation"
+                                                             }
+                                                         ]
+                                  },
+                        "configuration":  {
+                                              "title":  "JSP Support",
+                                              "properties":  {
+                                                                 "jsp-support.javaSourcePaths":  {
+                                                                                                     "type":  "array",
+                                                                                                     "items":  {
+                                                                                                                   "type":  "string"
+                                                                                                               },
+                                                                                                     "default":  [
+
+                                                                                                                 ],
+                                                                                                     "description":  "List of relative paths to search for Java source files within workspace folders."
+                                                                                                 }
+                                                             }
+                                          }
+                    },
+    "scripts":  {
+                    "vscode:prepublish":  "npm run package",
+                    "compile":  "npm run check-types \u0026\u0026 npm run lint \u0026\u0026 node esbuild.js",
+                    "watch":  "npm-run-all -p watch:*",
+                    "watch:esbuild":  "node esbuild.js --watch",
+                    "watch:tsc":  "tsc --noEmit --watch --project tsconfig.json",
+                    "package":  "npm run check-types \u0026\u0026 npm run lint \u0026\u0026 node esbuild.js --production",
+                    "compile-tests":  "tsc -p . --outDir out",
+                    "watch-tests":  "tsc -p . -w --outDir out",
+                    "pretest":  "npm run compile-tests \u0026\u0026 npm run compile \u0026\u0026 npm run lint",
+                    "check-types":  "tsc --noEmit",
+                    "lint":  "eslint src",
+                    "test":  "vscode-test"
+                },
+    "devDependencies":  {
+                            "@types/mocha":  "^10.0.10",
+                            "@types/node":  "20.x",
+                            "@types/vscode":  "^1.102.0",
+                            "@typescript-eslint/eslint-plugin":  "^8.25.0",
+                            "@typescript-eslint/parser":  "^8.25.0",
+                            "@vscode/test-cli":  "^0.0.10",
+                            "@vscode/test-electron":  "^2.4.1",
+                            "esbuild":  "^0.25.0",
+                            "eslint":  "^9.21.0",
+                            "npm-run-all":  "^4.1.5",
+                            "typescript":  "^5.7.3"
+                        },
+    "dependencies":  {
+                         "vscode-html-languageservice":  "^5.1.0",
+                         "vscode-languageclient":  "^9.0.1",
+                         "vscode-languageserver":  "^9.0.1",
+                         "vscode-languageserver-textdocument":  "^1.0.11"
+                     },
+    "bundledDependencies":  [
+                                "vscode-languageserver",
+                                "vscode-languageserver-textdocument",
+                                "vscode-html-languageservice"
+                            ],
+    "bundleDependencies":  [
+                               "vscode-languageserver",
+                               "vscode-languageserver-textdocument",
+                               "vscode-html-languageservice"
+                           ],
+    "icon":  "icon.png",
+    "license":  "MIT",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com"
+                   }
+}
