@@ -1,109 +1,120 @@
 {
-    "name":  "cryjsp",
-    "displayName":  "CRYJSP",
-    "description":  "CRYJSP - Merged JSP syntax highlighting and HTML/JSP completions.",
-    "version":  "1.0.0",
-    "publisher":  "cryalp",
-    "author":  {
-                   "name":  "cryalp",
-                   "email":  "cryalp@cryalp.com"
-               },
-    "keywords":  [
-                     "jsp"
-                 ],
-    "engines":  {
-                    "vscode":  "^1.102.0"
-                },
-    "categories":  [
-                       "Programming Languages"
-                   ],
-    "activationEvents":  [
-                             "onLanguage:jsp"
-                         ],
-    "main":  "./dist/extension.js",
-    "contributes":  {
-                        "languages":  [
-                                          {
-                                              "id":  "jsp",
-                                              "aliases":  [
-                                                              "JavaServer Pages",
-                                                              "jsp"
-                                                          ],
-                                              "extensions":  [
-                                                                 ".jsp",
-                                                                 ".jspx",
-                                                                 ".jspf"
-                                                             ],
-                                              "configuration":  "./language-configuration.json"
-                                          }
-                                      ],
-                        "grammars":  [
-                                         {
-                                             "language":  "jsp",
-                                             "scopeName":  "text.html.jsp",
-                                             "path":  "./syntaxes/jsp.tmLanguage.json",
-                                             "embeddedLanguages":  {
-                                                                       "meta.embedded.block.java":  "java"
-                                                                   }
-                                         }
-                                     ],
-                        "snippets":  [
-                                         {
-                                             "language":  "jsp",
-                                             "path":  "./snippets/jsp.json"
-                                         }
-                                     ],
-                        "commands":  [
-                                         {
-                                             "command":  "jsp-support.goToJavaDefinition",
-                                             "title":  "Go to Java Definition"
-                                         }
-                                     ],
-                        "menus":  {
-                                      "editor/context":  [
-                                                             {
-                                                                 "when":  "resourceLangId == jsp \u0026\u0026 editorTextFocus",
-                                                                 "command":  "jsp-support.goToJavaDefinition",
-                                                                 "group":  "navigation"
-                                                             }
-                                                         ]
-                                  },
-                        "configuration":  {
-                                              "title":  "JSP Support",
-                                              "properties":  {
-                                                                 "jsp-support.javaSourcePaths":  {
-                                                                                                     "type":  "array",
-                                                                                                     "items":  {
-                                                                                                                   "type":  "string"
-                                                                                                               },
-                                                                                                     "default":  [
-
-                                                                                                                 ],
-                                                                                                     "description":  "List of relative paths to search for Java source files within workspace folders."
-                                                                                                 }
-                                                             }
-                                          }
+    "name": "cryjsp",
+    "displayName": "CRYJSP",
+    "description": "CRYJSP - Merged JSP syntax highlighting and HTML/JSP completions.",
+    "version": "1.0.1",
+    "publisher": "cryalp",
+    "author": {
+        "name": "cryalp",
+        "email": "cryalp@cryalp.com"
+    },
+    "keywords": [
+        "jsp",
+        "jakarta",
+        "java",
+        "JavaServerPages",
+        "html",
+        "jstl",
+        "snippet",
+        "syntax"
+    ],
+    "engines": {
+        "vscode": "^1.102.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Snippets",
+        "Other"
+    ],
+    "activationEvents": [
+        "onLanguage:jsp"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "jsp",
+                "aliases": [
+                    "JavaServer Pages",
+                    "jsp"
+                ],
+                "extensions": [
+                    ".jsp",
+                    ".jspx",
+                    ".jspf"
+                ],
+                "configuration": "./language-configuration.json"
+            }
+        ],
+        "grammars": [
+            {
+                "language": "jsp",
+                "scopeName": "text.html.jsp",
+                "path": "./syntaxes/jsp.tmLanguage.json",
+                "embeddedLanguages": {
+                    "meta.embedded.block.java": "java"
+                }
+            }
+        ],
+        "snippets": [
+            {
+                "language": "jsp",
+                "path": "./snippets/jsp.json"
+            }
+        ],
+        "commands": [
+            {
+                "command": "jsp-support.goToJavaDefinition",
+                "title": "Go to Java Definition"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "when": "resourceLangId == jsp \u0026\u0026 editorTextFocus",
+                    "command": "jsp-support.goToJavaDefinition",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "JSP Support",
+            "properties": {
+                "jsp-support.javaSourcePaths": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
                     },
-    "dependencies":  {
-                         "vscode-html-languageservice":  "^5.1.0",
-                         "vscode-languageclient":  "^9.0.1",
-                         "vscode-languageserver":  "^9.0.1",
-                         "vscode-languageserver-textdocument":  "^1.0.11"
-                     },
-    "bundledDependencies":  [
-                                "vscode-languageserver",
-                                "vscode-languageserver-textdocument",
-                                "vscode-html-languageservice"
-                            ],
-    "bundleDependencies":  [
-                               "vscode-languageserver",
-                               "vscode-languageserver-textdocument",
-                               "vscode-html-languageservice"
-                           ],
-    "icon":  "icon.png",
-    "license":  "MIT",
-    "repository":  {
-                       "type":  "git",
-                       "url":  "https://github.com/cryalp/CRYJSP"
-                   }
+                    "default": [],
+                    "description": "List of relative paths to search for Java source files within workspace folders."
+                }
+            }
+        }
+    },
+    "dependencies": {
+        "vscode-html-languageservice": "^5.1.0",
+        "vscode-languageclient": "^9.0.1",
+        "vscode-languageserver": "^9.0.1",
+        "vscode-languageserver-textdocument": "^1.0.11"
+    },
+    "bundledDependencies": [
+        "vscode-languageserver",
+        "vscode-languageserver-textdocument",
+        "vscode-html-languageservice"
+    ],
+    "bundleDependencies": [
+        "vscode-languageserver",
+        "vscode-languageserver-textdocument",
+        "vscode-html-languageservice"
+    ],
+    "icon": "icon.png",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/cryalp/CRYJSP"
+    },
+    "homepage": "https://github.com/cryalp/CRYJSP",
+    "bugs": {
+        "url": "https://github.com/cryalp/CRYJSP"
+    }
 }
