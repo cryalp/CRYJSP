@@ -1,0 +1,20 @@
+name: Publish CRYJSP
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Publish to VS Code Marketplace
+        run: npx --yes @vscode/vsce@latest publish --no-dependencies --baseContentUrl "https://github.com" --baseImagesUrl "https://githubusercontent.com"
